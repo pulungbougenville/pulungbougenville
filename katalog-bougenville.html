@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulung Bougenville Purbalingga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--card:#ffffff;--text:#111111;--muted:#6b6b6b;--line:#e8e8e8;--tile:#f2f2f2;--ink:#111111;--onink:#ffffff;--hero:#111111;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f0f;--card:#1a1a1a;--text:#f2f2f2;--muted:#9a9a9a;--line:#2a2a2a;--tile:#262626;--ink:#f2f2f2;--onink:#111111;--hero:#1d1d1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f0f;--card:#1a1a1a;--text:#f2f2f2;--muted:#9a9a9a;--line:#2a2a2a;--tile:#262626;--ink:#f2f2f2;--onink:#111111;--hero:#1d1d1d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:400;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 16px 120px}
+.hero{text-align:center;position:relative;overflow:hidden;background:var(--hero);color:#fff;border-radius:32px;padding:40px 24px;display:grid;grid-template-columns:1fr;gap:32px;border:1px solid var(--line)}
+.hero .dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.d1{width:180px;height:180px;right:-50px;top:-50px}.d2{width:70px;height:70px;left:44%;bottom:-24px}.d3{width:18px;height:18px;left:7%;top:62%;background:rgba(255,255,255,.22)}
+.hero>*{position:relative}
+.brand{display:flex;justify-content:center;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:500}
+h1{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(3.6rem,15vw,6.8rem);line-height:.92;letter-spacing:-.02em;margin:16px 0 18px}
+h1 em{display:block;font-weight:500;font-style:italic}
+.lead{color:rgba(255,255,255,.75);font-weight:300;max-width:460px;margin:0 auto 26px}
+.btn{display:inline-block;background:#fff;color:#111;text-decoration:none;font-weight:600;padding:13px 30px;border-radius:999px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.stat{margin-top:24px;font-size:.85rem;color:rgba(255,255,255,.75)}
+.stat b{font-size:1.5rem;color:#fff;font-weight:600;margin-right:6px}
+section{margin-top:40px}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:14px}.hr{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;font-weight:600;margin:0;line-height:1.1}
+.count{color:var(--muted);font-size:.85rem}
+input{width:100%;padding:12px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font:inherit;font-size:.95rem}
+input:focus{outline:2px solid var(--ink);outline-offset:2px}
+.filters{margin:14px 0 22px;display:flex;flex-direction:column;gap:10px}
+.fgroup{display:flex;align-items:center;gap:10px;min-width:0}
+.flabel{flex:none;width:46px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 18px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.6;margin-left:5px;font-size:.75em}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px 10px 14px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.photo{aspect-ratio:1/1.1;border-radius:18px;overflow:hidden;background:var(--tile);display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.ph{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.3;color:var(--muted);text-align:center;padding:0 10px}
+.name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.15rem;line-height:1.2;margin:10px 4px 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px}
+.tag{background:var(--tile);color:var(--text);font-size:.7rem;font-weight:500;padding:2px 10px;border-radius:999px}
+.more{display:block;margin:32px auto 0;background:var(--ink);color:var(--onink);border:0;padding:12px 32px;border-radius:999px;font:inherit;font-weight:500;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:40px 0}.empty p{margin:0 0 10px}
+.heart{position:absolute;top:18px;right:18px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:1.15rem;line-height:1;padding:0 0 1px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .15s}
+.heart:hover{transform:scale(1.08)}.heart.on{background:#111;color:#fff}
+.favb{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 16px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}.favb.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.clear{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;padding:0}
+.pact{display:flex;gap:10px;align-items:center;margin-top:16px}.pact[hidden]{display:none}
+.go2{flex:1;text-align:center;background:var(--ink);color:var(--onink);text-decoration:none;font-weight:500;padding:12px 16px;border-radius:999px;font-size:.92rem}
+.sv{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:11px 16px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap}.sv.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.how{display:grid;gap:10px;margin-top:20px}
+.st{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--card)}
+.st b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--onink);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.st strong{display:block;font-size:.95rem}.st span{color:var(--muted);font-size:.85rem;line-height:1.4}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.fade.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+.hero>div{animation:up .9s ease both}.d1{animation:fl 10s ease-in-out infinite}.d2{animation:fl 8s ease-in-out infinite reverse}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}.hero>div,.d1,.d2{animation:none}html{scroll-behavior:auto}}
+.sh{text-align:center;margin-bottom:28px}
+.eb{letter-spacing:.38em;text-transform:uppercase;font-size:.7rem;font-weight:500;color:var(--muted)}
+.sh h2{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;margin:10px 0 10px}.sh h2 em{font-style:italic;font-weight:500}
+.sh p{color:var(--muted);margin:0 auto;max-width:460px}
+.act{text-align:center;margin-top:24px}.act .go{margin-top:0}
+.panel{background:var(--tile);border-radius:32px;padding:52px 16px 44px;margin-top:72px}
+.gsum{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;font-size:.9rem;font-weight:500}
+.gsum[hidden]{display:none}
+.rv{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;scrollbar-width:none;align-items:flex-start}
+.rv::-webkit-scrollbar{display:none}
+.rc{position:relative;flex:0 0 min(330px,84%);scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 24px 22px}
+.qm{font-family:"Cormorant Garamond",Georgia,serif;font-size:4.5rem;line-height:.6;height:30px;color:var(--muted);opacity:.5}
+.stars{letter-spacing:3px;font-size:.95rem;margin-top:6px}
+.tq{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.35rem;line-height:1.35;margin:12px 0 18px}
+.ft{display:flex;align-items:center;gap:12px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--onink);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem}
+.who{font-size:.88rem;font-weight:500;line-height:1.3}.src{font-size:.75rem;color:var(--muted)}
+.cimg{border-radius:18px;overflow:hidden;background:var(--tile);margin-bottom:14px}
+.cimg img{width:100%;display:block;cursor:zoom-in}
+.cimg.ph,.gi.ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--muted);text-align:center}
+.rctl{display:none;justify-content:center;gap:10px;margin-top:6px}
+.cbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.4rem;line-height:1;padding:0 0 3px;cursor:pointer}.cbtn:hover{background:var(--ink);color:var(--onink)}
+.contoh{position:absolute;top:12px;right:12px;z-index:1;background:var(--ink);color:var(--onink);font-size:.6rem;font-weight:600;letter-spacing:.1em;padding:3px 10px;border-radius:999px}
+.gsec{margin-top:80px}
+.gal{column-count:2;column-gap:12px}
+.gi{position:relative;break-inside:avoid;margin:0 0 12px;border-radius:22px;overflow:hidden;background:var(--tile);cursor:zoom-in}
+.gi img{width:100%;display:block;transition:transform .6s}.gi:hover img{transform:scale(1.04)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-size:.8rem;line-height:1.35;opacity:0;transition:opacity .3s}
+.gi:hover .cap{opacity:1}
+@media (hover:none){.cap{opacity:1}}
+.tips{margin-top:80px}
+.tipg{display:grid;gap:12px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.tip i{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.2rem;font-style:italic;color:var(--muted);line-height:1}
+.tip strong{display:block;margin:6px 0 4px;font-size:.98rem}.tip span{color:var(--muted);font-size:.88rem;line-height:1.5;display:block}
+.cta{margin-top:80px;background:var(--hero);color:#fff;border-radius:32px;padding:60px 24px;text-align:center;border:1px solid var(--line)}
+.cta .eb{color:rgba(255,255,255,.65)}
+.cta h2{color:#fff;font-size:clamp(2rem,6vw,3.2rem);margin:10px auto 12px;max-width:640px}
+.cta p{color:rgba(255,255,255,.75);max-width:480px;margin:0 auto 26px;font-weight:300}
+.soc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}.soc:empty{display:none}
+.soc a{color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 18px;border-radius:999px;text-decoration:none;font-size:.85rem}.soc a:hover{background:rgba(255,255,255,.12)}
+.newb{position:absolute;top:18px;left:18px;z-index:2;background:#111;color:#fff;font-size:.65rem;font-weight:600;letter-spacing:.08em;padding:3px 10px;border-radius:999px}
+.flogo{font-weight:600;letter-spacing:.3em;color:var(--text);margin-bottom:6px}.fsmall{font-size:.78rem;margin-top:6px}
+.loc{margin-top:72px}.loc p{color:var(--muted);margin:6px 0 18px}
+.map{position:relative;border-radius:24px;overflow:hidden;background:var(--tile);border:1px solid var(--line);height:340px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.go{display:inline-block;margin-top:16px;background:var(--ink);color:var(--onink);text-decoration:none;font-weight:500;padding:12px 28px;border-radius:999px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:48px}
+.wa{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;z-index:10;display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--onink);font-weight:500;padding:14px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}.lb[hidden]{display:none}
+.pop{position:relative;background:var(--card);border-radius:28px;padding:12px 12px 22px;width:100%;max-width:420px;max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.pop .pphoto{aspect-ratio:4/5;max-height:62vh;width:100%;border-radius:20px}.pop .pphoto img{object-fit:contain}
+.pbody{padding:6px 10px 0}.pbody .name{font-size:1.8rem;margin:12px 0 8px}.pbody .tags{margin:0}
+#lbx,.nv{position:absolute;z-index:1;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}#lbx{top:22px;right:22px}.nv{top:38%;transform:translateY(-50%);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:1.5rem;line-height:1;padding:0 0 3px}.nv[hidden]{display:none}.pv{left:22px}.nx{right:22px}
+@media (min-width:700px){.gal{column-count:3}.tipg{grid-template-columns:repeat(2,1fr)}.panel{padding:60px 32px 48px}.how{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr);gap:20px}.wrap{padding:24px 24px 120px}.hero{padding:76px 48px}}
+@media (min-width:900px){.rctl{display:flex}.tipg{grid-template-columns:repeat(4,1fr)}h1{font-size:clamp(5rem,9vw,8rem)}.grid{grid-template-columns:repeat(4,1fr)}.chips{flex-wrap:wrap;overflow:visible}.tools input{max-width:320px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+<div>
+<div class="brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M20 3C9 3 4 9 4 15c0 1.6.4 3 1 4 .8-3.4 3-6.6 7-9-3.2 3-5.3 6.3-6 10.2 1 .5 2.1.8 3.4.8 6.6 0 10.6-6 10.6-18z"/></svg>Purbalingga</div>
+<h1>Pulung <em>Bougenville</em></h1>
+<p class="lead">Koleksi bunga pilihan, tumbuh pelan-pelan. Pilih yang paling cocok dengan sudut rumahmu.</p>
+<a class="btn" href="#koleksi">Lihat Koleksi</a>
+<div class="stat"><b id="total"></b>jenis bougenville</div>
+</div>
+</div>
+<div class="how"><div class="st"><b>1</b><div><strong>Pilih</strong><span>Jelajahi koleksi, ketuk ♡ pada bunga yang kamu suka.</span></div></div><div class="st"><b>2</b><div><strong>Tanya</strong><span>Klik tombol WhatsApp, daftar pilihanmu langsung terkirim.</span></div></div><div class="st"><b>3</b><div><strong>Ngobrol</strong><span>Tanya stok, harga, dan pengiriman langsung ke kami.</span></div></div></div>
+<section id="koleksi">
+<div class="head"><h2>Semua Koleksi</h2><div class="hr"><span class="count" id="count"></span><button class="clear" id="rstTop" hidden>Hapus filter</button><button class="favb" id="favb">♡ Pilihanku</button></div></div>
+<div class="tools">
+<input id="q" type="search" placeholder="Cari nama bunga…">
+<div class="filters" id="filters"></div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden><p id="emsg"></p><button class="clear" id="rst">Hapus semua filter</button> · <a class="clear" id="ewa" target="_blank" rel="noopener">Tanya via WhatsApp</a></div>
+<button class="more" id="more" hidden>Lihat lebih banyak</button>
+</section>
+<section class="panel fade" id="testimoni">
+<div class="sh"><div class="eb">Ulasan</div><h2>Kata <em>Pembeli</em></h2><p>Cerita dari mereka yang sudah menanam bougenville dari kami.</p><div class="gsum" id="gsum" hidden></div></div>
+<div class="rv" id="rv"></div>
+<div class="rctl"><button class="cbtn" id="rprev" aria-label="Sebelumnya">‹</button><button class="cbtn" id="rnext" aria-label="Berikutnya">›</button></div>
+<div class="act"><a class="go" id="gr" target="_blank" rel="noopener">Tulis ulasan di Google</a></div>
+</section>
+<section class="gsec fade" id="galeri">
+<div class="sh"><div class="eb">Galeri</div><h2>Bougenville di <em>rumah mereka</em></h2><p>Foto-foto dari para pembeli. Punya foto bunga dari kami? Kirim, dan tampil di sini.</p></div>
+<div class="gal" id="gal"></div>
+<div class="act"><a class="go" id="sp" target="_blank" rel="noopener">Kirim fotomu</a></div>
+</section>
+<section class="tips fade" id="tips">
+<div class="sh"><div class="eb">Perawatan</div><h2>Tips merawat <em>bougenville</em></h2><p>Empat kebiasaan sederhana supaya bunganya lebat.</p></div>
+<div class="tipg">
+<div class="tip"><i>01</i><strong>Cukup matahari</strong><span>Taruh di tempat yang kena sinar matahari langsung sekitar 6 jam sehari.</span></div>
+<div class="tip"><i>02</i><strong>Siram secukupnya</strong><span>Siram saat tanah bagian atas mulai kering. Terlalu basah bikin daun lebat tapi bunga sedikit.</span></div>
+<div class="tip"><i>03</i><strong>Pangkas setelah mekar</strong><span>Potong ranting setelah masa berbunga selesai agar tumbuh tunas dan bunga berikutnya.</span></div>
+<div class="tip"><i>04</i><strong>Tanah yang gembur</strong><span>Pakai media tanam yang tidak menggenang dan pot dengan lubang drainase.</span></div>
+</div>
+</section>
+<section class="loc fade" id="lokasi"><h2>Lokasi</h2><p id="alamat"></p><div class="map"><iframe id="mapf" title="Peta lokasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><a class="go" id="go" target="_blank" rel="noopener">Buka di Google Maps</a></section>
+<section class="cta fade" id="kontak"><div class="eb">Pelanggan Setia</div><h2>Sudah punya bougenville dari kami?</h2><p>Kabari perkembangannya, kirim fotonya, atau tanya soal perawatan. Kami senang mendengarnya.</p><a class="btn" id="cw" target="_blank" rel="noopener">Chat via WhatsApp</a><div class="soc" id="soc"></div></section>
+<footer><div class="flogo">PULUNG BOUGENVILLE</div><div id="fa"></div><div class="fsmall">© <span id="yr"></span> · Dirawat dengan sabar</div></footer>
+</div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="pop"><button id="lbx" aria-label="Tutup">✕</button><div class="photo pphoto" id="pph"></div><button class="nv pv" id="pprev" aria-label="Sebelumnya" hidden>‹</button><button class="nv nx" id="pnext" aria-label="Berikutnya" hidden>›</button><div class="pbody"><div class="name" id="lbn"></div><div class="tags" id="lbt"></div><div class="pact" id="pact"><a class="go2" id="pwa" target="_blank" rel="noopener">Tanya bunga ini</a><button class="sv" id="psv">♡ Simpan</button></div></div></div></div>
+<a class="wa" id="wa" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+<script>
+// ===== EDIT BAGIAN INI =====
+var WA = "6281215832929"; // nomor WhatsApp (format 62...)
+var FOLDER = "foto/";     // folder foto di repo GitHub
+var ALAMAT = "Purbalingga, Jawa Tengah"; // ganti dengan alamat lengkapmu
+var MAPS_LINK = "https://maps.app.goo.gl/VZcCziUFdL5UPCBX7";       // opsional: tempel link "Bagikan" dari Google Maps
+// Opsional (boleh dikosongkan):
+var REVIEW_LINK = "https://maps.app.goo.gl/VZcCziUFdL5UPCBX7";   // link langsung "Tulis ulasan" Google (kalau kosong pakai link peta)
+var GOOGLE = null;      // contoh: {rating:4.9, jumlah:120} -> tampil ringkasan bintang
+var SOSMED = {instagram:"", tiktok:"", youtube:"", facebook:""}; // isi link lengkap; yang kosong tidak tampil
+var BARU = [];          // nama bunga yang ditandai BARU, contoh: ["Adas Joy"]
+// Testimoni: t = "review" | "chat" (tampil di Kata Pembeli) | "foto" (tampil di Galeri)
+//  review: {t:"review",nama:"Nama",kota:"Kota",bintang:5,teks:"Isi ulasan",sumber:"Google"}
+//  chat  : {t:"chat",file:"testimoni/chat-1.jpg",nama:"Pembeli WhatsApp"}
+//  foto  : {t:"foto",file:"testimoni/foto-1.jpg",nama:"Nama",teks:"Keterangan"}
+// HAPUS semua baris contoh ini (yang ada contoh:true), ganti dengan testimoni asli.
+var TESTI = [
+ {t:"review",nama:"Elis Wulan",kota:"",bintang:5,teks:"bunganya murah, kualitasnya bagus, selain itu, penjualnya juga ramah banget, kapan kapan mau mampir lagi ke kebunnya, semoga tambah maju usahanya.",sumber:"Google",contoh:true},
+ {t:"review",nama:"cazual band",kota:"",bintang:5,teks:"Tempat bugenvil lengkap, pelayanan bagus & ramah, recommended seller.",sumber:"Google",contoh:true},
+ {t:"review",nama:"Miftakhudin (Miftakh)",kota:"",bintang:5,teks:"Keren keren bunganya",sumber:"Google",contoh:true},
+ // {t:"chat",file:"testimoni/chat-1.jpg",nama:"Pembeli WhatsApp",contoh:true},
+ // {t:"foto",file:"testimoni/foto-1.jpg",nama:"Nama Pembeli",teks:"Keterangan foto pembeli.",contoh:true},
+ // {t:"foto",file:"testimoni/foto-2.jpg",nama:"Nama Pembeli",teks:"Keterangan foto pembeli.",contoh:true},
+ // {t:"foto",file:"testimoni/foto-3.jpg",nama:"Nama Pembeli",teks:"Keterangan foto pembeli.",contoh:true}
+];
+// [nama, nama file foto, warna, varigata(1/0)]
+var D = [["Adas Joy","gambar_adasjoy.jpeg","Warna lain",0],["Anggur Fucia","gambar_anggurfucia.jpg","Merah",0],["Anggur Kuning","gambar_anggurkuning.jpeg","Kuning",0],["Anggur Merah","gambar_anggurmerah.jpeg","Merah",0],["Anggur Merah Varigata","","Merah",1],["Anggur Orange","gambar_anggurorange.jpeg","Oranye",0],["Anggur Ping","gambar_anggurping.jpeg","Pink",0],["Anggur Ungu","gambar_anggurungu.jpeg","Ungu",0],["Arjuna","gambar_arjuna.jpeg","Warna lain",0],["Arjuna Varigata","","Warna lain",1],["Aruna","gambar_aruna.jpeg","Warna lain",0],["Ausie Gold","gambar_aussiegold.jpg","Kuning",0],["Ausie Gold Splash","gambar_ausiegoldsplash.jpeg","Kuning",0],["Ausie Red Batik","gambar_ausieredbatik.jpeg","Merah",0],["Ausie Red Splash","gambar_ausieredsplash.jpeg","Merah",0],["Awan Berlalu","gambar_awanberlalu.jpg","Warna lain",0],["B Gojes","","Warna lain",0],["Baby Allison","gambar_babyallison.jpeg","Warna lain",0],["Baby Sakura","","Pink",0],["Bangkok Putih Varigata","gambar_bangkokpurpleputih.jpeg","Putih",1],["Bangkok Ungu Varigata","gambar_bangkokpurpleungu.jpeg","Ungu",1],["Belanda","gambar_belanda.jpeg","Warna lain",0],["Bengawan Solo","gambar_bengawansolo.jpeg","Warna lain",0],["Bengawan Solo Batik","","Warna lain",0],["Berries Blosom","","Warna lain",0],["Bidadari","gambar_bidadari.jpeg","Warna lain",0],["Black Maria","gambar_blackmaria.jpeg","Warna lain",0],["Blueberry Ice","","Warna lain",0],["Boris Blossom","gambar_borisblossom.jpeg","Warna lain",0],["Borneo Spiral","","Warna lain",0],["Briza Magenta","","Merah",0],["Briza Red Varigata","","Merah",1],["Brizza Ping","gambar_brizaping.jpg","Pink",0],["Brizza Red","gambar_brizared.jpeg","Merah",0],["Butercup Varigata","","Warna lain",1],["Butter Cup","gambar_butercup","Warna lain",0],["Butterfly Bird Wing","gambar_butterflybirdwing.jpg","Warna lain",0],["Butterfly Ice Cream","gambar_butterflyicecream.jpg","Warna lain",0],["Butterfly Kuning","gambar_butterflykuning.jpg","Kuning",0],["Butterfly Merah","gambar_butterflymerah.jpeg","Merah",0],["Butterfly Orange","gambar_butterflyorange.jpg","Oranye",0],["Butterfly Ping","","Pink",0],["Butterfly Putih","gambar_butterflyputih.jpg","Putih",0],["Butterfly Ungu","gambar_buterflyungu.jpeg","Ungu",0],["California Gold","gambar_californiagold.jpeg","Kuning",0],["Cerena","gambar_cerena.jpeg","Warna lain",0],["Chai Chai","gambar_chaichai.jpeg","Warna lain",0],["Chili Ice Cream","gambar_chiliicecream.jpg","Warna lain",0],["Chili Kuning","gambar_chilikuning.jpg","Kuning",0],["Chili Kuning Batik","gambar_chilikuningbatik.jpg","Kuning",0],["Chili Merah","gambar_chilimerah.jpg","Merah",0],["Chili Merah Batik","","Merah",0],["Chili Orange","gambar_chiliorange.jpeg","Oranye",0],["Chili Ping","gambar_chiliping.jpg","Pink",0],["Chili Putih","gambar_chiliputih.jpg","Putih",0],["Chinese Sleeping Beauty","gambar_chinesesleepingbeauty.jpg","Warna lain",0],["Chinese Sleeping Beauty Batik","","Warna lain",0],["Choco Brown","gambar_chocobrown.jpg","Warna lain",0],["Citra Batik","gambar_citrabatik","Warna lain",0],["Citra Black","gambar_citrablack","Warna lain",0],["Citra Cream","gambar_citracream.jpeg","Warna lain",0],["Citra Cream Jinda","","Warna lain",0],["Citra Davao","","Warna lain",0],["Citra Gold","","Kuning",0],["Citra India","gambar_citraindia.jpeg","Warna lain",0],["Citra Mahsuri","gambar_citramahsuri.jpeg","Warna lain",0],["Citra Monduring","gambar_citramonduring.jpeg","Warna lain",0],["Citra Monduring Varigata","","Warna lain",1],["Citra Royal","gambar_citraroyal.jpg","Warna lain",0],["Citra Strip","gambar_citrastrip.jpg","Warna lain",0],["Citra Thailand","gambar_citrathailand.jpeg","Warna lain",0],["Coconut Ice Varigata","gambar_coconuticevarigata.jpeg","Warna lain",1],["Dania White","gambar_daniawhite.jpeg","Putih",0],["Dark One","gambar_darkone.jpeg","Warna lain",0],["Delima Kuning","gambar_delimakuning.jpeg","Kuning",0],["Delima Merah","gambar_delimamerah.jpeg","Merah",0],["Delima Orange","","Oranye",0],["Dhaupin","gambar_dauphin.jpeg","Warna lain",0],["Diamond Monduring","","Warna lain",0],["Diamond Orange","gambar_diamondorange.jpeg","Oranye",0],["Diamond Red","gambar_diamondred.jpg","Merah",0],["Dragon Flame","gambar_dragonflame.jpg","Warna lain",0],["Ekor Musang Kuning","","Kuning",0],["Ekor Musang Merah","gambar_ekormusangmerah.jpg","Merah",0],["Ekor Musang Oren","","Oranye",0],["Ekor Musang Ping","gambar_ekormusangping.jpg","Pink",0],["Ekor Musang Putih","gambar_ekormusangputih.jpeg","Putih",0],["Ekor Musang Ungu","gambar_ekormusangungu.jpg","Ungu",0],["Eltinto","gambar_eltinto.jpeg","Warna lain",0],["Emas Perak","gambar_emasperak.jpeg","Warna lain",0],["Emas Perak Kuning","gambar_emasperakkuning.jpeg","Kuning",0],["Fair Lady","gambar_fairlady.jpeg","Warna lain",0],["Fatimah Kuning","gambar_fatimahkuning.jpg","Kuning",0],["Fatimah Merah","gambar_fatimahmerah.jpg","Merah",0],["Fire Oval","gambar_fireoval.jpg","Warna lain",0],["Flame Kuning","","Kuning",0],["Flame Oval","gambar_flameoval.jpg","Warna lain",0],["Ganesha","gambar_ganesha.jpg","Warna lain",0],["Geisha","gambar_geisa.jpeg","Warna lain",0],["Gold Rush","gambar_goldrush.jpeg","Kuning",0],["Golden Anggus","gambar_goldenanggus.jpg","Kuning",0],["Golden Damia","","Kuning",0],["Golden Pedro","","Kuning",0],["Golden Rao","gambar_goldenrao.jpg","Kuning",0],["Golden Rao Varigata","","Kuning",1],["Golden Sunshine","gambar_goldensunshine.jpg","Kuning",0],["Golden Sunshine Varigata","","Kuning",1],["Gufei","","Warna lain",0],["Hati Gadis","gambar_hatigadis.jpeg","Warna lain",0],["Hawai Cery Blosom","gambar_hawaiceryblosom.jpeg","Warna lain",0],["Hawai Cery Blosom Varigata","","Warna lain",1],["Hawai Merah","gambar_hawaimerah.jpeg","Merah",0],["Hawai Orange","gambar_hawaiorange.jpeg","Oranye",0],["Hawai Ping","gambar_hawaiping.jpg","Pink",0],["Hawai Ungu","gambar_hawaiungu.jpg","Ungu",0],["Huiling","gambar_huiling.jpeg","Warna lain",0],["Ice Cream Sakura","gambar_icecreamsakura.jpeg","Pink",0],["Jinda Kuning","gambar_jindakuning.jpg","Kuning",0],["Jinda Merah","gambar_jindamerah.jpg","Merah",0],["Jinda Putih","gambar_jindaputih.jpeg","Putih",0],["Jinda Ungu","gambar_jindaungu.jpg","Ungu",0],["Kaki Itik","gambar_kakiitik.jpeg","Warna lain",0],["Kayata India","gambar_kayataindia.jpeg","Warna lain",0],["Kayata Magenta","","Merah",0],["Kelisa","gambar_kelisa.jpeg","Warna lain",0],["King Roxy","gambar_kingroxy.jpg","Warna lain",0],["Kirana","","Warna lain",0],["Kopi Batik","gambar_kopibatik.jpeg","Warna lain",0],["Kristina","gambar_kristina.jpeg","Warna lain",0],["Kristina Tiger","gambar_kristinatiger.jpg","Warna lain",0],["Kuning Lemon","gambar_kuninglemon.jpeg","Kuning",0],["Kuning Lokal","","Kuning",0],["Kusuma Ungu","gambar_kusumaungu.jpeg","Ungu",0],["Lady Bird","gambar_ladybird.jpeg","Warna lain",0],["Led Orange","gambar_ledorange.jpeg","Oranye",0],["Lipstik","gambar_lipstik.jpg","Warna lain",0],["Lois Vuitton","","Warna lain",0],["Madona","","Warna lain",0],["Magenta","gambar_magenta.jpeg","Merah",0],["Magic Beauty","gambar_magicbeauty.jpeg","Warna lain",0],["Magic Ice Cream","gambar_magicicecream.jpeg","Warna lain",0],["Magintom New","gambar_magintomnew.jpeg","Warna lain",0],["Mahara Soft Pink","gambar_maharasoftping.jpg","Pink",0],["Maharani","gambar_maharani.jpeg","Warna lain",0],["Maharani Varigata","","Warna lain",1],["Mahkota Hati","gambar_mahkotahati.jpeg","Warna lain",0],["Mahsuri Kuning","","Kuning",0],["Mahsuri Orange","gambar_mahsuriorange.jpeg","Oranye",0],["Mahsuri Ping","gambar_mahsuriping.jpeg","Pink",0],["Manggintom New","","Warna lain",0],["Marble Lady Bird","gambar_marbleladybird.jpeg","Warna lain",0],["Marble Orange","gambar_marbleorange.jpg","Oranye",0],["Marble White","","Putih",0],["Merah Lokal","gambar_merahlokal.jpg","Merah",0],["Merindu","","Warna lain",0],["Milo Batik","gambar_milobatik.jpeg","Warna lain",0],["Mini Formosa","gambar_miniformosa.jpeg","Warna lain",0],["Miss Manila","gambar_missmanila.jpg","Warna lain",0],["Monalisa Black","","Warna lain",0],["Monalisa Kuning","gambar_monalisakuning.jpeg","Kuning",0],["Monalisa Merah","gambar_monalisamerah.jpeg","Merah",0],["Monalisa Oren","","Oranye",0],["Monalisa Peach","gambar_monalisapeach.jpeg","Warna lain",0],["Monalisa Peach Varigata","","Warna lain",1],["Murayama","gambar_murayama.jpg","Warna lain",0],["Nescafe","gambar_nescafe.jpg","Warna lain",0],["Nova","gambar_nova.jpeg","Warna lain",0],["Orange Glow","gambar_orangeglow.jpg","Oranye",0],["Orange Lokal","","Oranye",0],["Orange September","gambar_orangeseptember.jpeg","Oranye",0],["Orange Wonder","gambar_orangewonder.jpg","Oranye",0],["Oren Fox","","Oranye",0],["Pave Sane","gambar_pavesane.jpg","Warna lain",0],["Peacock","gambar_peacock.jpeg","Warna lain",0],["Pesona Borneo","gambar_pesonaborneo.jpeg","Warna lain",0],["Pesona Borneo Spiral","gambar_pesonaborneospiral.jpg","Warna lain",0],["Princes Magic Beauty","gambar_princessmagicbeauty.jpg","Warna lain",0],["Princes Thailand Jinda","gambar_princesthailandjinda.jpg","Warna lain",0],["Putih Bangkok","gambar_putihbangkok.jpeg","Putih",0],["Putih Pares","gambar_putihpares.jpeg","Putih",0],["Putih Pares Varigata","gambar_paresvarigata.jpeg","Putih",1],["Putih Tisu","gambar_putihtisu.jpeg","Putih",0],["Putri","gambar_putri.jpg","Warna lain",0],["Putri Ayu","gambar_putriayu.jpg","Warna lain",0],["Putri Salju","gambar_putrisalju.jpg","Warna lain",0],["Queen Roxy","gambar_quenroxy.jpeg","Warna lain",0],["Ramvina","gambar_ramvina.jpg","Warna lain",0],["Red Beauty","","Merah",0],["Red Mega","gambar_redmega.jpg","Merah",0],["Red Ruby Mahara","gambar_redrubymahara.jpeg","Merah",0],["Red September","gambar_redseptember.jpeg","Merah",0],["Red Thima","gambar_redthima.jpeg","Merah",0],["Rikudo","","Warna lain",0],["Romantic September","","Warna lain",0],["Romeo Juliet","","Warna lain",0],["Royal Splash","gambar_royalsplash.jpeg","Warna lain",0],["Rusembilu","gambar_rusembilu.jpeg","Warna lain",0],["Sakura Tiger","","Pink",0],["Sakura Tiger Belacan","gambar_sakuratigerbelacan.jpeg","Pink",0],["Selendang Sutra Ungu","gambar_selendangsutraungu.jpeg","Ungu",0],["Seven Colour","","Warna lain",0],["Sexy Ice","gambar_sexyice.jpg","Warna lain",0],["SF Delight","gambar_sfdelight.jpeg","Warna lain",0],["SF Delight KW","gambar_sfdelightkw.jpeg","Warna lain",0],["SF Marble","gambar_sfmarble.jpeg","Warna lain",0],["Silver White","gambar_silverwhite.jpeg","Putih",0],["Singapur Golden Pixy","","Kuning",0],["Singapur Jewel 21","gambar_singapurjewl21.jpg","Warna lain",0],["Singapur Jewel Moonlight","","Warna lain",0],["Singapur Kuning","","Kuning",0],["Singapur Merah","","Merah",0],["Singapur Peach","","Warna lain",0],["Singapur Putih/Sj Putih","gambar_singapurputih.jpg","Putih",0],["Singapur Varigata Kuning","","Kuning",1],["Singapur Varigata Peach","gambar_singapurvarigatapeach.jpeg","Warna lain",1],["Singapur Varigata Soft Ping","gambar_singapurvarigatasoftping.jpg","Pink",1],["Singapur Varigata Ungu","gambar_singapurvarigataungu.jpeg","Ungu",1],["Snow Ping","gambar_snowping.jpeg","Pink",0],["Snow Red","","Merah",0],["Srikandi/Adarna","gambar_srikandiadarna.jpeg","Warna lain",0],["Sufia India","gambar_sufiaindia.jpeg","Warna lain",0],["Sunset Red","","Merah",0],["Sunstone White","","Putih",0],["Surat Kabar Mahatir","gambar_suratkabarmahatir.jpg","Warna lain",0],["Survena","gambar_survena.jpeg","Warna lain",0],["Syarifah Aini","gambar_syarifahaini.jpeg","Warna lain",0],["Thai Gold","gambar_thaigold.jpg","Kuning",0],["Thainan Purple","","Ungu",0],["Tiger Himalaya","gambar_tigerhimalaya.jpeg","Warna lain",0],["Tiger Salmon","","Warna lain",0],["Tiger Snow Flake","gambar_tigersnowflake.jpg","Warna lain",0],["Tri Colour/Rainbow","gambar_tricolourrainbow.jpg","Warna lain",0],["Tri Star","gambar_tristar.jpeg","Warna lain",0],["Ungu Bangkok","gambar_ungubangkok.jpg","Ungu",0],["Ungu Lokal","","Ungu",0],["Ungu Mikro","gambar_ungumikro.jpeg","Ungu",0],["Varigata Merah","gambar_varigatamerah.jpg","Merah",1],["Varigata Orange","gambar_varigataorange.jpeg","Oranye",1],["Varigata Ping","gambar_varigataping.jpeg","Pink",1],["Varigata Putih","gambar_varigataputih.jpg","Putih",1],["Varigata Ungu","gambar_varigataungu.jpg","Ungu",1],["Vera Ping","gambar_veraping.jpeg","Pink",0],["Vera Putih","","Putih",0],["Vera Ungu","gambar_veraungu.jpg","Ungu",0],["Vietnam Splash","gambar_vietnamsplash.jpeg","Warna lain",0],["Vietnam Splash Varigata","gambar_vietnamsplashvarigata","Warna lain",1],["Wajid Alisah","gambar_wajidalisah.jpeg","Warna lain",0],["Wajid Alisah Merah/Red Wajid","gambar_redwajid.jpeg","Merah",0],["Water Melon Batik","gambar_watermelonbatik.jpg","Warna lain",0],["Water Melon Jinda","gambar_watermelonjinda.jpg","Warna lain",0],["Water Melon Kuning","","Kuning",0],["Water Melon Varigata","","Warna lain",1],["Water Melon/Tembikai","gambar_watermelon.jpg","Warna lain",0],["Wonder Moonlight","gambar_wondermonlight.jpg","Warna lain",0],["Yellow Fantasi","gambar_yellowfantasi.jpeg","Kuning",0],["Yellow Thima","","Kuning",0],["Yellow Wonder","gambar_yellowwonder.jpg","Kuning",0]];
+// ===========================
+var PAGE=40, shown=PAGE, state={seri:"Semua",ciri:"Semua",warna:"Semua",q:"",fav:false};
+var SEL=[];try{SEL=JSON.parse(localStorage.getItem("pb_sel")||"[]").filter(function(n){return D.some(function(d){return d[0]===n})})}catch(e){SEL=[]}
+var ORDER=["Merah","Pink","Oranye","Kuning","Putih","Ungu","Warna lain"];
+var GROUPS=[
+ {k:"seri",label:"Seri",items:[["Citra","CITRA"],["Singapur","SINGAPUR"],["Butterfly","BUTTERFLY"],["Chili","CHILI"],["Golden","GOLDEN"],["Anggur","ANGGUR"],["Jinda","JINDA"],["Ekor Musang","EKOR MUSANG"],["Hawai","HAWAI"],["Tiger","TIGER"],["Monalisa","MONALISA"],["Water Melon","WATER MELON"],["Ausie","AUSIE"],["Bangkok","BANGKOK"],["Marble","MARBLE"]]},
+ {k:"ciri",label:"Ciri",items:[["Varigata","VARIGATA"],["Batik","BATIK"],["Splash","SPLASH"],["Ice","ICE"],["Lokal","LOKAL"]]},
+ {k:"warna",label:"Warna",items:ORDER.map(function(w){return [w,null]})}
+];
+function $(id){return document.getElementById(id)}
+function kw(d,key){return new RegExp("(^|[^A-Z])"+key+"([^A-Z]|$)").test(d[0].toUpperCase())}
+function has(d,g){var s=state[g.k];if(s==="Semua")return true;if(g.k==="warna")return d[2]===s;var it=g.items.filter(function(x){return x[0]===s})[0];return kw(d,it[1])}
+function chips(){
+ var f=$("filters");f.innerHTML="";
+ GROUPS.forEach(function(g){
+  var row=document.createElement("div");row.className="fgroup";
+  var lab=document.createElement("span");lab.className="flabel";lab.textContent=g.label;row.appendChild(lab);
+  var c=document.createElement("div");c.className="chips";
+  [["Semua",null]].concat(g.items).forEach(function(it){
+   var n=it[0]==="Semua"?0:D.filter(function(d){return g.k==="warna"?d[2]===it[0]:kw(d,it[1])}).length;
+   if(it[0]!=="Semua"&&!n)return;
+   var b=document.createElement("button");b.className="chip"+(state[g.k]===it[0]?" on":"");b.textContent=it[0];b.dataset.g=g.k;b.dataset.v=it[0];
+   if(n){var i=document.createElement("i");i.textContent=n;b.appendChild(i)}
+   b.onclick=function(){state[g.k]=it[0];shown=PAGE;[].forEach.call(document.querySelectorAll(".chip"),function(x){x.classList.toggle("on",state[x.dataset.g]===x.dataset.v)});render()};
+   c.appendChild(b)});
+  row.appendChild(c);f.appendChild(row)});
+}
+function loadImg(box,file){
+ var cands=file.indexOf(".")<0?[file+".jpg",file+".jpeg"]:[file];
+ var img=document.createElement("img");img.loading="lazy";img.alt="";var i=0;
+ img.onerror=function(){i++;if(i<cands.length){img.src=FOLDER+cands[i]}else{box.classList.add("ph");box.textContent="Sedang tumbuh ❤️"}};
+ img.src=FOLDER+cands[0];box.appendChild(img);
+}
+function mkPhoto(file){var p=document.createElement("div");p.className="photo";if(file){loadImg(p,file)}else{p.classList.add("ph");p.textContent="Sedang tumbuh ❤️"}return p}
+var CUR=null,CURLIST=[];
+function openPop(d){CUR=d;var p=$("pph");p.className="photo pphoto";p.innerHTML="";if(d[1]){loadImg(p,d[1])}else{p.classList.add("ph");p.textContent="Sedang tumbuh ❤️"}$("lbn").textContent=d[0];var t=$("lbt");t.innerHTML="";[d[2]].concat(d[3]?["Varigata"]:[]).forEach(function(x){var s=document.createElement("span");s.className="tag";s.textContent=x;t.appendChild(s)});
+ $("pwa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo, saya tertarik dengan "+d[0]+" dari katalog Pulung Bougenville. Apakah masih tersedia?");
+ $("pact").hidden=false;var many=CURLIST.length>1;$("pprev").hidden=!many;$("pnext").hidden=!many;syncSel();$("lb").hidden=false}
+function stepPop(k){var i=CURLIST.indexOf(CUR);if(i<0||CURLIST.length<2)return;openPop(CURLIST[(i+k+CURLIST.length)%CURLIST.length])}
+function toggleSel(name){var i=SEL.indexOf(name);if(i>-1)SEL.splice(i,1);else SEL.push(name);try{localStorage.setItem("pb_sel",JSON.stringify(SEL))}catch(e){}syncSel()}
+function syncSel(){
+ [].forEach.call(document.querySelectorAll(".heart"),function(h){var on=SEL.indexOf(h.dataset.n)>-1;h.classList.toggle("on",on);h.textContent=on?"\u2665":"\u2661";h.setAttribute("aria-pressed",on?"true":"false")});
+ var n=SEL.length;$("favb").textContent=(n?"\u2665":"\u2661")+" Pilihanku"+(n?" ("+n+")":"");$("favb").classList.toggle("on",state.fav);
+ if(CUR){var on=SEL.indexOf(CUR[0])>-1;$("psv").textContent=on?"\u2665 Tersimpan":"\u2661 Simpan";$("psv").classList.toggle("on",on)}
+ var msg=n?"Halo, saya tertarik dengan bunga berikut dari katalog Pulung Bougenville:\n"+SEL.map(function(x){return "- "+x}).join("\n")+"\n\nApakah masih tersedia?":"Halo, saya lihat katalog Pulung Bougenville dan mau tanya-tanya.";
+ $("wa").textContent=n?"Tanya "+n+" bunga pilihanmu via WhatsApp":"Tanya via WhatsApp";
+ $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);$("ewa").href=$("wa").href;
+}
+function anyActive(){return state.seri!=="Semua"||state.ciri!=="Semua"||state.warna!=="Semua"||!!state.q||state.fav}
+function resetAll(){state.seri=state.ciri=state.warna="Semua";state.q="";state.fav=false;$("q").value="";shown=PAGE;[].forEach.call(document.querySelectorAll(".chip"),function(x){x.classList.toggle("on",state[x.dataset.g]===x.dataset.v)});render()}
+function openTesti(it){CUR=null;$("pact").hidden=true;$("pprev").hidden=true;$("pnext").hidden=true;var p=$("pph");p.className="photo pphoto";p.innerHTML="";var im=document.createElement("img");im.src=it.file;im.alt="";p.appendChild(im);$("lbn").textContent=it.nama||"";var t=$("lbt");t.innerHTML="";var s=document.createElement("span");s.className="tag";s.textContent=it.t==="chat"?"Chat WhatsApp":"Foto pembeli";t.appendChild(s);$("lb").hidden=false}
+function mkContoh(){var b=document.createElement("span");b.className="contoh";b.textContent="CONTOH";return b}
+function imgBox(it,cls,cap){
+ var w=document.createElement("div");w.className=cls;
+ var im=document.createElement("img");im.loading="lazy";im.alt="Foto dari "+(it.nama||"pembeli");
+ im.onerror=function(){w.classList.add("ph");w.textContent="Foto segera hadir";if(it.contoh)w.appendChild(mkContoh())};
+ im.src=it.file;w.appendChild(im);
+ if(cap){var c=document.createElement("div");c.className="cap";c.textContent=cap;w.appendChild(c)}
+ w.onclick=function(){if(!w.classList.contains("ph"))openTesti(it)};
+ return w;
+}
+function renderTesti(){
+ var rv=$("rv"),gal=$("gal");rv.innerHTML="";gal.innerHTML="";var nr=0,ng=0;
+ TESTI.forEach(function(it){
+  if(it.t==="foto"){
+   var f=imgBox(it,"gi",(it.teks||"")+(it.nama?(it.teks?" \u2014 ":"")+it.nama:""));
+   if(it.contoh)f.appendChild(mkContoh());
+   gal.appendChild(f);ng++;return;
+  }
+  var c=document.createElement("div");c.className="rc";
+  if(it.contoh)c.appendChild(mkContoh());
+  if(it.t==="review"){
+   var qm=document.createElement("div");qm.className="qm";qm.textContent="\u201C";c.appendChild(qm);
+   var st=document.createElement("div");st.className="stars";var n=it.bintang||5;st.textContent="\u2605\u2605\u2605\u2605\u2605".slice(0,n)+"\u2606\u2606\u2606\u2606\u2606".slice(0,5-n);c.appendChild(st);
+   var q=document.createElement("div");q.className="tq";q.textContent=it.teks||"";c.appendChild(q);
+  }else{
+   c.appendChild(imgBox(it,"cimg",""));
+  }
+  var ft=document.createElement("div");ft.className="ft";
+  var av=document.createElement("span");av.className="av";av.textContent=(it.nama||"?").trim().charAt(0).toUpperCase();ft.appendChild(av);
+  var tx=document.createElement("div");
+  var wh=document.createElement("div");wh.className="who";wh.textContent=(it.nama||"")+(it.kota?" \u00b7 "+it.kota:"");tx.appendChild(wh);
+  var sr=document.createElement("div");sr.className="src";sr.textContent=it.t==="review"?(it.sumber==="Google"||!it.sumber?"Ulasan Google":it.sumber):"Chat WhatsApp";tx.appendChild(sr);
+  ft.appendChild(tx);c.appendChild(ft);rv.appendChild(c);nr++;
+ });
+ $("testimoni").hidden=!nr;$("galeri").hidden=!ng;
+ if(GOOGLE&&GOOGLE.rating){var gs=$("gsum");gs.textContent="\u2605 "+GOOGLE.rating+(GOOGLE.jumlah?" \u00b7 "+GOOGLE.jumlah+" ulasan di Google":" di Google");gs.hidden=false}
+}
+function renderSoc(){
+ var names={instagram:"Instagram",tiktok:"TikTok",youtube:"YouTube",facebook:"Facebook"},box=$("soc");box.innerHTML="";
+ Object.keys(names).forEach(function(k){if(SOSMED[k]){var a=document.createElement("a");a.href=SOSMED[k];a.target="_blank";a.rel="noopener";a.textContent=names[k];box.appendChild(a)}});
+}
+function render(){
+ var l=D.filter(function(d){return GROUPS.every(function(g){return has(d,g)})&&d[0].toLowerCase().indexOf(state.q)>-1&&(!state.fav||SEL.indexOf(d[0])>-1)});
+ CURLIST=l;
+ var g=$("grid");g.innerHTML="";
+ $("empty").hidden=l.length>0;
+ $("emsg").textContent=(state.fav&&!SEL.length)?"Belum ada pilihan. Ketuk \u2661 pada bunga yang kamu suka.":"Belum ada yang cocok. Coba kata lain.";
+ $("rstTop").hidden=!anyActive();
+ $("count").textContent=l.length+" koleksi";
+ l.slice(0,shown).forEach(function(d){
+  var c=document.createElement("div");c.className="card";c.tabIndex=0;
+  c.appendChild(mkPhoto(d[1]));
+  var h=document.createElement("button");h.className="heart";h.dataset.n=d[0];h.setAttribute("aria-label","Simpan "+d[0]);h.onclick=function(e){e.stopPropagation();toggleSel(d[0])};c.appendChild(h);
+  if(BARU.indexOf(d[0])>-1){var nb=document.createElement("span");nb.className="newb";nb.textContent="BARU";c.appendChild(nb)}
+  var n=document.createElement("div");n.className="name";n.textContent=d[0];c.appendChild(n);
+  var t=document.createElement("div");t.className="tags";
+  [d[2]].concat(d[3]?["Varigata"]:[]).forEach(function(x){var s=document.createElement("span");s.className="tag";s.textContent=x;t.appendChild(s)});
+  c.appendChild(t);
+  c.onclick=function(){openPop(d)};c.onkeydown=function(e){if(e.key==="Enter"&&e.target===c)openPop(d)};
+  g.appendChild(c);
+ });
+ $("more").hidden=l.length<=shown;
+ syncSel();
+}
+$("q").oninput=function(e){state.q=e.target.value.toLowerCase();shown=PAGE;render()};
+$("more").onclick=function(){shown+=PAGE;render()};
+var lb=$("lb");lb.onclick=function(e){if(e.target===lb||e.target.id==="lbx")lb.hidden=true};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.hidden=true;if(!lb.hidden&&CUR){if(e.key==="ArrowRight")stepPop(1);if(e.key==="ArrowLeft")stepPop(-1)}});
+$("rst").onclick=resetAll;$("rstTop").onclick=resetAll;
+$("favb").onclick=function(){state.fav=!state.fav;shown=PAGE;render()};
+$("psv").onclick=function(){if(CUR)toggleSel(CUR[0])};
+$("pprev").onclick=function(){stepPop(-1)};$("pnext").onclick=function(){stepPop(1)};
+var tx=null;$("pph").addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+$("pph").addEventListener("touchend",function(e){if(tx===null||!CUR)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)stepPop(dx<0?1:-1)},{passive:true});
+$("total").textContent=D.length;
+
+$("alamat").textContent=ALAMAT;
+$("mapf").src="https://www.google.com/maps?q="+encodeURIComponent(ALAMAT)+"&output=embed";
+var MH=MAPS_LINK||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ALAMAT));$("go").href=MH;$("gr").href=REVIEW_LINK||MH;
+$("sp").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo, ini foto bunga bougenville saya dari Pulung Bougenville. Boleh ditampilkan di galeri?");
+$("cw").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo, saya pernah beli bougenville dari Pulung Bougenville dan mau kabari / tanya soal perawatan.");
+$("fa").textContent=ALAMAT;$("yr").textContent=new Date().getFullYear();
+$("rprev").onclick=function(){$("rv").scrollBy({left:-340,behavior:"smooth"})};$("rnext").onclick=function(){$("rv").scrollBy({left:340,behavior:"smooth"})};
+renderTesti();renderSoc();chips();render();
+(function(){var els=document.querySelectorAll(".fade");if(!("IntersectionObserver" in window)){[].forEach.call(els,function(e){e.classList.add("in")});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.06});[].forEach.call(els,function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
